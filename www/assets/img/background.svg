@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1060" viewBox="0 0 1440 1060">
+  <defs>
+    <style>
+      .cls-1, .cls-2, .cls-3, .cls-4 {
+        fill: #fff;
+      }
+
+      .cls-1 {
+        opacity: 0.02;
+      }
+
+      .cls-2 {
+        opacity: 0.03;
+      }
+
+      .cls-3 {
+        opacity: 0.05;
+      }
+
+      .cls-4 {
+        opacity: 0.06;
+      }
+    </style>
+  </defs>
+  <circle id="circle1_copy_7" data-name="circle1 copy 7" class="cls-1" cx="77" cy="454" r="207"/>
+  <circle id="circle1_copy_12" data-name="circle1 copy 12" class="cls-2" cx="456" cy="618" r="207"/>
+  <circle id="circle1_copy_13" data-name="circle1 copy 13" class="cls-1" cx="636" cy="408" r="207"/>
+  <circle id="circle1_copy_17" data-name="circle1 copy 17" class="cls-1" cx="1020.5" cy="631.5" r="170.5"/>
+  <circle id="circle1_copy_18" data-name="circle1 copy 18" class="cls-1" cx="1310" cy="449" r="235"/>
+  <circle id="circle1" class="cls-3" cx="110.5" cy="373.5" r="110.5"/>
+  <circle id="circle1_copy_2" data-name="circle1 copy 2" class="cls-2" cx="172.5" cy="491.5" r="72.5"/>
+  <circle id="circle1_copy_3" data-name="circle1 copy 3" class="cls-3" cx="284.5" cy="386.5" r="34.5"/>
+  <circle id="circle1_copy_6" data-name="circle1 copy 6" class="cls-2" cx="322" cy="462" r="47"/>
+  <circle id="circle1_copy_22" data-name="circle1 copy 22" class="cls-2" cx="228" cy="665" r="47"/>
+  <circle id="circle1_copy_9" data-name="circle1 copy 9" class="cls-2" cx="422.5" cy="520.5" r="35.5"/>
+  <circle id="circle1_copy_11" data-name="circle1 copy 11" class="cls-2" cx="353.5" cy="543.5" r="26.5"/>
+  <circle id="circle1_copy_10" data-name="circle1 copy 10" class="cls-2" cx="462.5" cy="460.5" r="45.5"/>
+  <circle id="circle1_copy_4" data-name="circle1 copy 4" class="cls-3" cx="320.5" cy="311.5" r="47.5"/>
+  <circle id="circle1_copy_23" data-name="circle1 copy 23" class="cls-3" cx="1018.5" cy="411.5" r="47.5"/>
+  <circle id="circle1_copy_34" data-name="circle1 copy 34" class="cls-1" cx="1142.5" cy="454.5" r="47.5"/>
+  <circle id="circle1_copy_24" data-name="circle1 copy 24" class="cls-3" cx="1056.5" cy="471.5" r="37.5"/>
+  <circle id="circle1_copy_26" data-name="circle1 copy 26" class="cls-3" cx="1090" cy="618" r="69"/>
+  <circle id="circle1_copy_29" data-name="circle1 copy 29" class="cls-1" cx="965" cy="664" r="94"/>
+  <circle id="circle1_copy_27" data-name="circle1 copy 27" class="cls-3" cx="1115" cy="727" r="40"/>
+  <circle id="circle1_copy_30" data-name="circle1 copy 30" class="cls-3" cx="1196.5" cy="614.5" r="49.5"/>
+  <circle id="circle1_copy_31" data-name="circle1 copy 31" class="cls-3" cx="1035" cy="536" r="38"/>
+  <circle id="circle1_copy_28" data-name="circle1 copy 28" class="cls-3" cx="1146" cy="783" r="31"/>
+  <circle id="circle1_copy_5" data-name="circle1 copy 5" class="cls-3" cx="399.5" cy="373.5" r="75.5"/>
+  <circle id="circle1_copy_20" data-name="circle1 copy 20" class="cls-3" cx="1360" cy="539" r="96"/>
+  <circle id="circle1_copy_8" data-name="circle1 copy 8" class="cls-4" cx="540" cy="552" r="103"/>
+  <circle id="circle1_copy_16" data-name="circle1 copy 16" class="cls-2" cx="727.5" cy="634.5" r="64.5"/>
+  <circle id="circle1_copy_15" data-name="circle1 copy 15" class="cls-4" cx="876.5" cy="528.5" r="126.5"/>
+  <circle id="circle1_copy_14" data-name="circle1 copy 14" class="cls-2" cx="710.5" cy="442.5" r="153.5"/>
+  <circle id="circle1_copy_21" data-name="circle1 copy 21" class="cls-2" cx="710.5" cy="705.5" r="153.5"/>
+  <circle id="circle1_copy_19" data-name="circle1 copy 19" class="cls-2" cx="1263" cy="706" r="117"/>
+  <circle id="circle1_copy_32" data-name="circle1 copy 32" class="cls-1" cx="1282" cy="609" r="40"/>
+  <circle id="circle1_copy_33" data-name="circle1 copy 33" class="cls-1" cx="1252.5" cy="464.5" r="59.5"/>
+  <circle id="circle1_copy_25" data-name="circle1 copy 25" class="cls-2" cx="1197.5" cy="464.5" r="136.5"/>
+  <circle id="circle1_copy" data-name="circle1 copy" class="cls-3" cx="83.5" cy="617.5" r="123.5"/>
+</svg>

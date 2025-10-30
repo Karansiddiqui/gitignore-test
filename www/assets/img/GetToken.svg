@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="65px" height="80px" viewBox="0 0 65 80" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>Get Token-White</title>
+    <g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="Extra-Large" transform="translate(-753, -84)" fill="#FFFFFF" fill-rule="nonzero">
+            <g id="Get-Token-White" transform="translate(753, 84)">
+                <path d="M40,45 L40,37.5 L47.538,37.5 L50.038,20 L42.5,20 L42.5,12.5 L22.5,12.5 L22.5,20 L14.962,20 L12.462,37.5 L20,37.5 L20,45 L12.462,45 L9.962,62.5 L17.5,62.5 L17.5,70 L37.5,70 L37.5,62.5 L45.038,62.5 L47.538,45 L40,45 Z M37.462,62.5 L17.538,62.5 L20.038,45 L39.963,45 L37.462,62.5 Z M20.038,37.5 L22.538,20 L42.463,20 L39.963,37.5 L20.038,37.5 Z" id="Shape"></path>
+                <path d="M0,80 L65,80 L65,0 L0,0 L0,80 Z M5,5 L60,5 L60,75 L5,75 L5,5 Z" id="Shape"></path>
+            </g>
+        </g>
+    </g>
+</svg>

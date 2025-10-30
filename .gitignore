@@ -25,10 +25,11 @@ Thumbs.db
 
 
 # Ionic / Angular build output
-platforms/
-www/
+# platforms/
+# www/
 /plugins
 /coverage
+/resources
 /dist
 /build
 /.angular

@@ -1,0 +1,69 @@
+"use strict";
+(self["webpackChunkapp"] = self["webpackChunkapp"] || []).push([["src_app_walkinmodule_listscreens_servicelist_servicelist_module_ts"],{
+
+/***/ 46796:
+/*!****************************************************************************!*\
+  !*** ./src/app/walkinmodule/listscreens/servicelist/servicelist.module.ts ***!
+  \****************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   ServicelistPageModule: () => (/* binding */ ServicelistPageModule)
+/* harmony export */ });
+/* harmony import */ var tslib__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! tslib */ 24398);
+/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @angular/core */ 12481);
+/* harmony import */ var _angular_common__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @angular/common */ 93683);
+/* harmony import */ var _angular_forms__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @angular/forms */ 34456);
+/* harmony import */ var _ionic_angular__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @ionic/angular */ 21507);
+/* harmony import */ var _servicelist_routing_module__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./servicelist-routing.module */ 58885);
+/* harmony import */ var _servicelist_page__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./servicelist.page */ 20999);
+
+
+
+
+
+
+
+let ServicelistPageModule = class ServicelistPageModule {};
+ServicelistPageModule = (0,tslib__WEBPACK_IMPORTED_MODULE_0__.__decorate)([(0,_angular_core__WEBPACK_IMPORTED_MODULE_1__.NgModule)({
+  imports: [_angular_common__WEBPACK_IMPORTED_MODULE_2__.CommonModule, _angular_forms__WEBPACK_IMPORTED_MODULE_3__.FormsModule, _ionic_angular__WEBPACK_IMPORTED_MODULE_4__.IonicModule, _servicelist_routing_module__WEBPACK_IMPORTED_MODULE_5__.ServicelistPageRoutingModule],
+  declarations: [_servicelist_page__WEBPACK_IMPORTED_MODULE_6__.ServicelistPage]
+})], ServicelistPageModule);
+
+
+/***/ }),
+
+/***/ 58885:
+/*!************************************************************************************!*\
+  !*** ./src/app/walkinmodule/listscreens/servicelist/servicelist-routing.module.ts ***!
+  \************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   ServicelistPageRoutingModule: () => (/* binding */ ServicelistPageRoutingModule)
+/* harmony export */ });
+/* harmony import */ var tslib__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! tslib */ 24398);
+/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @angular/core */ 12481);
+/* harmony import */ var _angular_router__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @angular/router */ 34487);
+/* harmony import */ var _servicelist_page__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./servicelist.page */ 20999);
+
+
+
+
+const routes = [{
+  path: '',
+  component: _servicelist_page__WEBPACK_IMPORTED_MODULE_3__.ServicelistPage
+}];
+let ServicelistPageRoutingModule = class ServicelistPageRoutingModule {};
+ServicelistPageRoutingModule = (0,tslib__WEBPACK_IMPORTED_MODULE_0__.__decorate)([(0,_angular_core__WEBPACK_IMPORTED_MODULE_1__.NgModule)({
+  imports: [_angular_router__WEBPACK_IMPORTED_MODULE_2__.RouterModule.forChild(routes)],
+  exports: [_angular_router__WEBPACK_IMPORTED_MODULE_2__.RouterModule]
+})], ServicelistPageRoutingModule);
+
+
+/***/ })
+
+}]);
+//# sourceMappingURL=src_app_walkinmodule_listscreens_servicelist_servicelist_module_ts.js.map
