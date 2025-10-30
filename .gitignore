@@ -4,6 +4,9 @@
 .angular/cache/15.2.8/angular-webpack/1ac13561dc39a517f1b88f206e88ae262880eabf/2.pack
 /.angular/cache/18.0.6/angular-webpack/5ec84481b379f420647ee4ebb34ebb347c0f8158
 
+e2e/
+
+src/
 
 # Node dependencies
 /node_modules
