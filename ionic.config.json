@@ -1,0 +1,7 @@
+{
+  "name": "kioskapp",
+  "integrations": {
+    "cordova": {}
+  },
+  "type": "angular"
+}

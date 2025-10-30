@@ -1,0 +1,206 @@
+
+<ion-header>
+  <ion-toolbar class="navbar_class">
+    <ion-buttons slot="start" class="pad_10">
+      <div class="logo"><img src="{{clientLogoURL}}" height="65"></div>
+      <div class="brand_header">{{homeTitle}}</div>
+    </ion-buttons>
+
+    <ion-buttons slot="end">
+      <div>{{appVersion}}<br>
+      <span class="divColor">{{todaydate | date: 'MM/dd/yy'}} {{todaytime}}</span></div>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content *ngIf="loadFlag">
+
+  <section class="wrapper">
+    <div class="main_header"><h1>{{"1. " + serviceData.label}}</h1></div>
+    <div class="page_divbox">
+
+      <div class="titleDesc">   
+        {{serviceData.headerMessage}}
+      </div>
+
+      <div class="marTop20">
+        <!-- <div class="login_box"> -->
+
+          <div *ngIf="selectionErrorFlag" style="padding: 15px 15px;width: 100%; text-align: center;">
+            <p class="p_home_err">Please select Location and Service.</p>
+          </div>
+
+          <div class="div_style">
+            <div *ngIf="serviceInfo.displayCompany == 'Y'">
+              <ion-row>
+                <ion-col>
+                  <label class="serlbl_style">
+                    {{serviceInfo.companyLabel+ ":"}}
+                  </label>
+                </ion-col>
+              </ion-row>
+
+              <ion-row>
+                <ion-col>
+                  <ion-button expand="full" fill="clear" id="servbtn" (click)="companyClicked()"> 
+                    <span class="ion-text-left">{{compLblDD}}</span>
+
+                    <span class="ion-text-right">
+                      <div *ngIf="compIcon == false">
+                        <img src="/assets/img/icons/down_circle.png">
+                      </div>
+                      <div *ngIf="compIcon == true">
+                        <img src="/assets/img/icons/tick_ok.png">
+                      </div>
+                    </span>
+                  </ion-button>
+                </ion-col>
+              </ion-row>
+            </div>
+
+            <div *ngIf="serviceInfo.displayProcedure == 'Y'">
+              <ion-row>
+                <ion-col>
+                  <label class="serlbl_style">
+                    {{serviceInfo.procedureLabel+ ":"}}
+                  </label>
+                </ion-col>
+              </ion-row>
+
+              <ion-row>
+                <ion-col>
+                  <ion-button expand="full" fill="clear" id="servbtn" (click)="procedureClicked()"> 
+                    <span class="ion-text-left">{{procLblDD}}</span>
+
+                    <span class="ion-text-right">
+                      <div *ngIf="procIcon == false">
+                        <img src="/assets/img/icons/down_circle.png">
+                      </div>
+                      <div *ngIf="procIcon == true">
+                        <img src="/assets/img/icons/tick_ok.png">
+                      </div>
+                    </span>
+                  </ion-button>
+                </ion-col>
+              </ion-row>
+            </div>
+
+            <div *ngIf="serviceInfo.displayLocation == 'Y'">
+              <ion-row>
+                <ion-col>
+                  <label class="serlbl_style">
+                    {{serviceInfo.locationLabel+ ":"}}
+                  </label>
+                </ion-col>
+              </ion-row>
+
+              <ion-row>
+                <ion-col>
+                  <ion-button expand="full" fill="clear" id="servbtn"> 
+                    <span class="ion-text-left fontLarge">{{locationName}}</span>
+
+                    <span class="ion-text-right">
+                      <!-- <div *ngIf="loctIcon == false">
+                        <img src="/assets/img/icons/down_circle.png">
+                      </div> -->
+                      <!-- <div *ngIf="loctIcon == true"> -->
+                        <img src="/assets/img/icons/tick_ok.png">
+                      <!-- </div> -->
+                    </span>
+                  </ion-button>
+                </ion-col>
+              </ion-row>
+            </div>
+
+            <div *ngIf="serviceInfo.displayDepartment == 'Y'">
+              <ion-row>
+                <ion-col>
+                  <label class="serlbl_style">
+                    {{serviceInfo.departmentLabel+ ":"}}
+                  </label>
+                </ion-col>
+              </ion-row>
+
+              <ion-row>
+                <ion-col>
+                  <ion-button expand="full" fill="clear" id="servbtn" (click)="deaprtmentClicked()"> 
+                    <span class="ion-text-left">{{deptLblDD}}</span>
+
+                    <span class="ion-text-right">
+                      <div *ngIf="deptIcon == false">
+                        <img src="/assets/img/icons/down_circle.png">
+                      </div>
+                      <div *ngIf="deptIcon == true">
+                        <img src="/assets/img/icons/tick_ok.png">
+                      </div>
+                    </span>
+                  </ion-button>
+                </ion-col>
+              </ion-row>
+            </div>
+
+            <div *ngIf="serviceInfo.displayResource == 'Y'">
+              <ion-row>
+                <ion-col>
+                  <label class="serlbl_style">
+                    {{serviceInfo.resourceLabel+ ":"}}
+                  </label>
+                </ion-col>
+              </ion-row>
+
+              <ion-row>
+                <ion-col>
+                  <ion-button expand="full" fill="clear" id="servbtn" (click)="resourceClicked()"> 
+                    <span class="ion-text-left">{{rescLblDD}}</span>
+
+                    <span class="ion-text-right">
+                      <div *ngIf="rescIcon == false">
+                        <img src="/assets/img/icons/down_circle.png">
+                      </div>
+                      <div *ngIf="rescIcon == true">
+                        <img src="/assets/img/icons/tick_ok.png">
+                      </div>
+                    </span>
+                  </ion-button>
+                </ion-col>
+              </ion-row>
+            </div>
+
+            <div *ngIf="serviceInfo.displayService == 'Y'">
+              <ion-row>
+                <ion-col>
+                  <label class="serlbl_style">
+                    {{serviceInfo.serviceLabel+ ":"}}
+                  </label>
+                </ion-col>
+              </ion-row>
+
+              <ion-row>
+                <ion-col>
+                  <ion-button expand="full" fill="clear" id="servbtn" (click)="serviceClicked()"> 
+                    <span class="ion-text-left fontLarge">{{servLblDD}}</span>
+
+                    <span class="ion-text-right">
+                      <div *ngIf="servIcon == false">
+                        <img src="/assets/img/icons/down_circle.png">
+                      </div>
+                      <div *ngIf="servIcon == true">
+                        <img src="/assets/img/icons/tick_ok.png">
+                      </div>
+                    </span>
+                  </ion-button>
+                </ion-col>
+              </ion-row>
+            </div>
+          </div>
+
+        <!-- </div> -->
+        
+      </div>
+    </div>
+  </section>
+</ion-content>
+<ion-footer>
+  <ion-button type="submit" fill="clear" class="noButton" (click)="serviceBack()">Back</ion-button>
+  <ion-button type="submit" fill="clear" class="okButton" (click)="servicePageNext()">Next</ion-button>
+</ion-footer>

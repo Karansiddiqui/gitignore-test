@@ -1,0 +1,487 @@
+
+<ion-header>
+  <ion-toolbar class="navbar_class">
+    <ion-buttons slot="start" class="pad_10">
+      <div class="logo"><img src="{{clientLogoURL}}" height="65"></div>
+      <div class="brand_header">{{homeTitle}}</div>
+    </ion-buttons>
+
+    <ion-buttons slot="end">
+      <div>{{appVersion}}<br>
+        <span class="divColor">{{todaydate | date: 'MM/dd/yy'}} {{todaytime}}</span></div>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content *ngIf="loadFlag">
+
+  <ion-row class="marTop30">
+    <ion-col size-sm="10" sm="0"></ion-col>
+    <ion-col size-sm="2" sm="12"s>
+      <ion-button fill="clear" class="noButton" (click)="logoutClicked()">Logout</ion-button>
+    </ion-col>
+  </ion-row>
+
+  <section class="wrapper" *ngFor="let itemdocs of intakeDocuments">
+    <div class="main_header"><h1>{{itemdocs.documentName}}</h1></div>
+
+    <div class="prpage_container">
+      <div class="highlight">
+        <div class="surform_style" *ngFor="let formkey of Object.keys(itemdocs.forms)">
+          <div class="fontXLarge align_left marTop10 marBot10"><b>{{itemdocs.forms[formkey].formName}}</b></div>
+
+          <div class="prloginbox marTop10" *ngFor="let item of itemdocs.forms[formkey].fields; let i=index">
+
+
+            <!-- ***** textbox & textbox-4 ***** -->
+              <div *ngIf="item.displayType == 'textbox' || item.displayType == 'textbox-4' || item.displayType == 'password'">
+                <ion-row>
+                  <ion-col size="12" size-sm="6">
+                    <span *ngIf="item.required == 'Y'" style="color: red;">*</span><ion-label class="question-head" [innerHTML]="item.displayTitle"></ion-label>
+                  </ion-col>
+                <!-- </ion-row>
+                <ion-row> -->
+                  <ion-col *ngIf="item.displayType == 'password'" size="12" size-sm="6">
+                    <ion-input type="password" inputmode="numeric" name="textboxval[{{i}}]" id="surveyinputmodel" (change)="intakeDetailsBlur($any($event.target).value, item.id, item.paramColumn, itemdocs.documentId)" maxlength="{{item.validateMaxChars}}"></ion-input>
+                  </ion-col>
+                  <ion-col size="12" size-sm="6" *ngIf="item.displayType == 'textbox' || item.displayType == 'textbox-4'">
+                    <ng-container *ngFor="let key of Object.keys(updateApptPrepopulateData)">
+                      <ng-container *ngIf="item.id == key">
+                        <ng-container *ngIf="item.validationRulesList == 'numeric' || item.validationRulesList == 'digits'">
+                          <ion-input type="tel" name="textboxval[{{i}}]" id="surveyinputmodel" (change)="intakeDetailsBlur($any($event.target).value, item.id, item.paramColumn, itemdocs.documentId)" value="{{updateApptPrepopulateData[key]}}" maxlength="{{item.validateMaxChars}}"></ion-input>
+                        </ng-container>
+                        <ng-container *ngIf="item.validationRulesList !== 'numeric' && item.validationRulesList !== 'digits'">
+                          <ion-input type="text" autocapitalize="words" name="textboxval[{{i}}]" id="surveyinputmodel" (change)="intakeDetailsBlur($any($event.target).value, item.id, item.paramColumn, itemdocs.documentId)" value="{{updateApptPrepopulateData[key]}}" maxlength="{{item.validateMaxChars}}"></ion-input>
+                        </ng-container>
+                      </ng-container>
+                    </ng-container>
+                  </ion-col>
+                </ion-row>
+                <div *ngFor="let errval of intaketextbox_array">
+                  <ng-container *ngIf="errval.id == item.id && errval.documentid == itemdocs.documentId">
+                    <p *ngIf="!errval.fieldval && errval.required == 'Y'" class="p_home_err">{{errval.errmsg}}</p>
+                    <p *ngIf="errval.fieldval" class="p_home_err">{{errval.invaliderrmsg}}</p>
+                  </ng-container>
+                </div>
+              </div>
+
+
+            <!-- ***** textarea ***** -->
+              <div *ngIf="item.displayType == 'textarea'">
+                <ion-row>
+                  <ion-col size="12" size-sm="6" >
+                    <span *ngIf="item.required == 'Y'" style="color: red;">*</span><ion-label class="question-head" [innerHTML]="item.displayTitle"></ion-label>
+                  </ion-col>
+                <!-- </ion-row>
+                <ion-row> -->
+                  <ion-col size="12" size-sm="6" >
+                    <ion-textarea rows="5" cols="30" [(ngModel)]="textareaval[k]" name="textareaval[{{k}}]" id="textarea" (change)="intakeTextAreaBlur(textareaval[k], item.id, item.paramColumn, itemdocs.documentId)"></ion-textarea>
+                  </ion-col>
+                </ion-row>
+                <div *ngFor="let errval of intaketextarea_array">
+                  <p *ngIf="intaketextareaValid == true && errval.id == item.id && errval.fieldval == ''" class="p_home_err">{{errval.errmsg}}</p>
+                </div>
+              </div>
+
+
+            <!-- ***** textbox-3-3-4 ***** -->
+              <div *ngIf="item.displayType == 'textbox-3-3-4'">
+                <ion-row>
+                  <ion-col size="12" size-sm="6" >
+                    <span *ngIf="item.required == 'Y'" style="color: red;">*</span><ion-label class="question-head" [innerHTML]="item.displayTitle"></ion-label>
+                  </ion-col>
+                <!-- </ion-row>
+                <ion-row> -->
+                  <ion-col size="12" size-sm="6" >
+                    <ng-container *ngFor="let phoneinput of phoneModelArray;let i=index">
+                      <div>
+                        <ng-container *ngFor="let key of Object.keys(updateApptPrepopulateData)">
+                          <ng-container *ngIf="item.id == key && item.paramColumn == phoneinput.paramcolumn">
+                            <div style="display: inline-flex;">
+                              <ion-input type="tel"#myInput1 [(ngModel)]="phoneModelArray[i].phone1" id="surveycontphone1" name="contphone1[{{i}}]" maxlength="3" (keyup)="moveFocus(myInput2, phoneModelArray[i].phone1, 3)" (change)="intakeContactPhoneBlur(phoneModelArray[i].phone1, phoneModelArray[i].phone2, phoneModelArray[i].phone3, item.id, item.paramColumn, itemdocs.documentId)" restrict-to="[0-9]"></ion-input>
+                              <ion-input type="tel" #myInput2 [(ngModel)]="phoneModelArray[i].phone2" id="surveycontphone2" name="contphone2[{{i}}]" maxlength="3" (keyup)="moveFocus(myInput3, phoneModelArray[i].phone2, 3)" (change)="intakeContactPhoneBlur(phoneModelArray[i].phone1, phoneModelArray[i].phone2, phoneModelArray[i].phone3, item.id, item.paramColumn, itemdocs.documentId)" restrict-to="[0-9]"></ion-input>
+                              <ion-input type="tel" #myInput3 [(ngModel)]="phoneModelArray[i].phone3" id="surveycontphone3" name="contphone3[{{i}}]" maxlength="4" (change)="intakeContactPhoneBlur(phoneModelArray[i].phone1, phoneModelArray[i].phone2, phoneModelArray[i].phone3, item.id, item.paramColumn, itemdocs.documentId)" restrict-to="[0-9]"></ion-input>
+                          </div>
+                          </ng-container>
+                        </ng-container>
+                      </div>
+                    </ng-container>
+                  </ion-col>
+                </ion-row>
+                <div *ngFor="let errval of intakephone_array">
+                  <ng-container *ngIf="errval.id == item.id && errval.documentid == itemdocs.documentId">
+                    <p *ngIf="!errval.fieldval && errval.required == 'Y'" class="p_home_err">{{errval.errmsg}}</p>
+                    <p *ngIf="errval.fieldval" class="p_home_err">{{errval.invaliderrmsg}}</p>
+                  </ng-container>
+                </div>
+              </div>
+
+
+            <!-- ***** textbox-3-2-4 ***** -->
+              <div *ngIf="item.displayType == 'textbox-3-2-4'">
+                <ion-row>
+                  <ion-col size="12" size-sm="6" >
+                    <span *ngIf="item.required == 'Y'" style="color: red;">*</span><ion-label class="question-head" [innerHTML]="item.displayTitle"></ion-label>
+                  </ion-col>
+                <!-- </ion-row>
+                <ion-row> -->
+                  <ion-col size="12" size-sm="6" >
+                    <ng-container *ngFor="let ssninput of ssnModelArray;let j=index">
+                      <div>
+                        <ng-container *ngFor="let key of Object.keys(updateApptPrepopulateData)">
+                          <ng-container *ngIf="item.id == key && item.paramColumn == ssninput.paramcolumn">
+                            <div style="display: inline-flex;">
+                              <ion-input type="tel" #myInput1 [(ngModel)]="ssnModelArray[j].phone1" id="surveyssn1" name="ssn1[{{j}}]" maxlength="3" (keyup)="moveFocus(myInput2, ssnModelArray[j].phone1, 3)" (change)="intakeContactPhoneBlur(ssnModelArray[j].phone1, ssnModelArray[j].phone2, ssnModelArray[j].phone3, item.id, item.paramColumn, itemdocs.documentId)" restrict-to="[0-9]"></ion-input>
+                              <ion-input type="tel" #myInput2 [(ngModel)]="ssnModelArray[j].phone2" id="surveyssn2" name="ssn2[{{j}}]" maxlength="2" (keyup)="moveFocus(myInput3, ssnModelArray[j].phone2, 2)" (change)="intakeContactPhoneBlur(ssnModelArray[j].phone1, ssnModelArray[j].phone2, ssnModelArray[j].phone3, item.id, item.paramColumn, itemdocs.documentId)" restrict-to="[0-9]"></ion-input>
+                              <ion-input type="tel" #myInput3 [(ngModel)]="ssnModelArray[j].phone3" id="surveyssn3" name="ssn3[{{j}}]" maxlength="4" (change)="intakeContactPhoneBlur(ssnModelArray[j].phone1, ssnModelArray[j].phone2, ssnModelArray[j].phone3, item.id, item.paramColumn, itemdocs.documentId)" restrict-to="[0-9]"></ion-input>
+                            </div>
+                          </ng-container>
+                        </ng-container>
+                      </div>
+                    </ng-container>
+                  </ion-col>
+                </ion-row>
+                <div *ngFor="let errval of intakessn_array">
+                  <ng-container *ngIf="errval.id == item.id && errval.documentid == itemdocs.documentId">
+                    <p *ngIf="!errval.fieldval && errval.required == 'Y'" class="p_home_err">{{errval.errmsg}}</p>
+                    <p *ngIf="errval.fieldval" class="p_home_err">{{errval.invaliderrmsg}}</p>
+                  </ng-container>
+                </div>
+              </div>
+
+
+            <!-- ***** textbox-2-2-4 ***** -->
+              <div *ngIf="item.displayType == 'textbox-2-2-4'">
+                <ion-row>
+                  <ion-col size="12" size-sm="6" >
+                    <span *ngIf="item.required == 'Y'" style="color: red;">*</span><ion-label class="question-head" [innerHTML]="item.displayTitle"></ion-label>
+                  </ion-col>
+                <!-- </ion-row>
+                <ion-row> -->
+                  <ion-col size="12" size-sm="6" >
+                    <ng-container *ngFor="let dobinput of dobModelArray;let k=index">
+                      <div>
+                        <ng-container *ngFor="let key of Object.keys(updateApptPrepopulateData)">
+                          <ng-container *ngIf="item.id == key && item.paramColumn == dobinput.paramcolumn">
+                            <div style="display: inline-flex;">
+                              <ion-input type="tel" #myInput1 [(ngModel)]="dobModelArray[k].phone1" id="surveydob1" name="dob1[{{k}}]" maxlength="2" (keyup)="moveFocus(myInput2, dobModelArray[k].phone1, 2)" (change)="intakeDobBlur(dobModelArray[k].phone1, dobModelArray[k].phone2, dobModelArray[k].phone3, item.id, item.paramColumn, itemdocs.documentId)" restrict-to="[0-9]"></ion-input>
+                              <ion-input type="tel" #myInput2 [(ngModel)]="dobModelArray[k].phone2" id="surveydob2" name="dob2[{{k}}]" maxlength="2" (keyup)="moveFocus(myInput3, dobModelArray[k].phone2, 2)" (change)="intakeDobBlur(dobModelArray[k].phone1, dobModelArray[k].phone2, dobModelArray[k].phone3, item.id, item.paramColumn, itemdocs.documentId)" restrict-to="[0-9]"></ion-input>
+                              <ion-input type="tel" #myInput3 [(ngModel)]="dobModelArray[k].phone3" id="surveydob3" name="dob3[{{k}}]" maxlength="4" (change)="intakeDobBlur(dobModelArray[k].phone1, dobModelArray[k].phone2, dobModelArray[k].phone3, item.id, item.paramColumn, itemdocs.documentId)" restrict-to="[0-9]"></ion-input>
+                            </div>
+                            </ng-container>
+                        </ng-container>
+                      </div>
+                    </ng-container>
+                  </ion-col>
+                </ion-row>
+                <div *ngFor="let errval of intakedob_array">
+                  <ng-container *ngIf="errval.id == item.id && errval.documentid == itemdocs.documentId">
+                    <p *ngIf="!errval.fieldval && errval.required == 'Y'" class="p_home_err">{{errval.errmsg}}</p>
+                    <p *ngIf="errval.fieldval" class="p_home_err">{{errval.invaliderrmsg}}</p>
+                  </ng-container>
+                </div>
+              </div>
+
+
+            <!-- ***** dropdownbox ***** -->
+              <div *ngIf="item.displayType == 'dropdownbox'">
+                <ion-row>
+                  <ion-col size="12" size-sm="6" >
+                    <span *ngIf="item.required == 'Y'" style="color: red;">*</span><ion-label class="question-head" [innerHTML]="item.displayTitle"></ion-label>
+                  </ion-col>
+                <!-- </ion-row>
+                <ion-row> -->
+                  <ion-col size="12" size-sm="6" >
+                    <ng-container *ngFor="let key of Object.keys(updateApptPrepopulateData)">
+                      <ng-container *ngIf="item.id == key">
+                        <ion-select id="selectoption" (ionChange)="intakeSelectChanged($event, item.id, item.paramColumn, itemdocs.documentId)" aria-required="required" value="{{updateApptPrepopulateData[key]}}">
+                          <ng-container *ngFor="let selval of intakeSelectList">
+                            <ng-container *ngIf="selval.name === item.paramColumn && selval.formid == itemdocs.forms[formkey].formId">
+                              <ion-select-option value="{{selval.value}}">
+                                {{selval.text}}
+                              </ion-select-option>
+                            </ng-container>
+                          </ng-container>
+                        </ion-select>
+                      </ng-container>
+                    </ng-container>
+                  </ion-col>
+                </ion-row>
+                <div *ngFor="let errval of intakeselect_array">
+                  <div *ngIf="intakeselectValid == true && errval.id == item.id" class="p_home_err">{{errval.errmsg}}</div>
+                </div>
+              </div>
+
+
+            <!-- ***** label ***** -->
+              <ion-row *ngIf="item.displayType == 'label'">
+                <ion-col size="12">
+                  <span *ngIf="item.required == 'Y'" style="color: red;">*</span><h3><ion-label [innerHTML]="item.displayTitle"></ion-label></h3>
+                </ion-col>
+              </ion-row>
+
+
+            <!-- ***** label-onecolumn ***** -->
+              <ion-row *ngIf="item.displayType == 'linespace'">
+                <ion-col size="12" >
+                  <hr />
+                </ion-col>
+              </ion-row>
+
+              <div *ngIf="item.displayType == 'label-onecolumn'">
+                <ion-row>
+                  <ion-col size="12" >
+                    <span *ngIf="item.required == 'Y'" style="color: red;">*</span><h3><ion-label [innerHTML]="item.displayTitle"></ion-label></h3>
+                  </ion-col>
+                </ion-row>
+              </div>
+
+
+            <!-- ***** Slider ***** -->
+              <div *ngIf="item.displayType == 'slider-intake'">
+                <ion-row style="margin-top: 20px;">
+                  <ion-col size="12" size-sm="6" >
+                    <span *ngIf="item.required == 'Y'" style="color: red;">*</span><ion-label class="question-head" [innerHTML]="item.displayTitle"></ion-label>
+                  </ion-col>
+                </ion-row>
+                <ion-row *ngFor="let slider of multiSliderArray">
+                  <ion-col size="12" size-sm="6"  *ngIf="slider.name === item.paramColumn && slider.formid == itemdocs.forms[formkey].formId">
+                    <ion-segment value="{{slider.min}}" (ionChange)="segmentChanged($event, item.id, item.paramColumn, itemdocs.documentId)">
+                      <ion-segment-button *ngFor="let val of slider.stepsArray" value="{{val.value}}">
+                        <ion-label style="word-break: break-word;" class="ion-text-wrap">{{val.legend}}</ion-label>
+                      </ion-segment-button>
+                    </ion-segment>
+                  </ion-col>
+                </ion-row>
+              </div>
+
+
+            <!-- ***** radiobutton - one column ***** -->
+              <div *ngIf="item.displayType == 'radiobutton'">
+                <ion-row>
+                  <ion-col size="12">
+                    <span *ngIf="item.required == 'Y'" style="color: red;">*</span><ion-label class="question-head" [innerHTML]="item.displayTitle"></ion-label>
+                  </ion-col>
+                </ion-row>
+
+                <ion-row>
+                  <ion-col>
+                    <ng-container *ngFor="let key of Object.keys(updateApptPrepopulateData)">
+                      <ng-container *ngIf="item.id == key">
+                        <ion-radio-group value="{{updateApptPrepopulateData[key]}}">
+                          <ng-container *ngFor="let rad of intakeRadioValList">
+                            <ng-container *ngIf="rad.name === item.paramColumn && rad.formid == itemdocs.forms[formkey].formId">
+                              <ion-item lines="none">
+                                <ion-radio mode="md" slot="start" [value]="rad.value" (click)="intakeRadioButtonChanged($event, item.id, rad.value, item.paramColumn, itemdocs.documentId)"></ion-radio>
+                                <ion-label style="font-size: large;" class="ion-text-wrap">{{rad.text}}</ion-label>
+                              </ion-item>
+                            </ng-container>
+                          </ng-container>
+                        </ion-radio-group>
+                      </ng-container>
+                    </ng-container>
+                  </ion-col>
+                </ion-row>
+                <div *ngFor="let errval of intakeradio_array">
+                  <p *ngIf="intakeradioValid == true && errval.id == item.id" class="p_home_err">{{errval.errmsg}}</p>
+                </div>
+              </div>
+
+            
+            <!-- ***** radiobutton - multi column ***** -->
+              <div *ngIf="item.displayType == 'radiobutton-multicolumn'">
+                <ion-row >
+                  <ion-col>
+                    <span *ngIf="item.required == 'Y'" style="color: red;">*</span><ion-label class="question-head" [innerHTML]="item.displayTitle"></ion-label>
+                  </ion-col>
+                </ion-row>
+                <ion-row>
+                  <ion-col >
+                    <ng-container *ngFor="let key of Object.keys(updateApptPrepopulateData)">
+                      <ng-container *ngIf="item.id == key">
+                        <ion-radio-group value="{{updateApptPrepopulateData[key]}}">
+                          <ng-container *ngFor="let rad of intakeRadioColValList; let m=index">
+                            <ng-container *ngIf="rad.name === item.paramColumn && rad.formid == itemdocs.forms[formkey].formId">
+                                <ion-item lines="none">
+                                  <ion-radio mode="md" slot="start" [value]="rad.value" (click)="intakeRadioColButtonChanged($event, item.id, rad.value, rad.text, item.paramColumn, itemdocs.documentId)"></ion-radio>
+                                  <ion-label style="font-size: large;" class="ion-text-wrap">{{rad.text}}</ion-label>
+                                </ion-item>
+
+                                <ng-container *ngIf="radioTextboxArray" style="padding-left: 10%;">
+                                  <ng-container *ngFor="let value of radioTextboxArray" >
+                                    <ng-container *ngIf="value.oldvalue === rad.text">
+                                      <ng-container *ngIf="value.flag && value.id == item.id">
+                                        <ion-item lines="none">
+                                          <ion-input type="text" [(ngModel)]="radiotextboxval[m]" name="radiotextboxval[{{m}}]" id="inputmodel" (change)="intakeDetailsBlur(value.val + ' : ' + radiotextboxval[m], item.id, item.paramColumn, itemdocs.documentId)"></ion-input>
+                                        </ion-item>
+                                      </ng-container>
+                                    </ng-container>
+                                  </ng-container>
+                                </ng-container>
+                            </ng-container>
+                          </ng-container>
+                        </ion-radio-group>
+                      </ng-container>
+                    </ng-container>
+                  </ion-col>
+                </ion-row>
+                <div *ngFor="let errval of intakeradiocol_array">
+                  <p *ngIf="intakeradiocolValid == true && errval.id == item.id" class="p_home_err">{{errval.errmsg}}</p>
+                </div>
+              </div>
+
+
+            <!-- ***** checkbox ***** -->
+              <div *ngIf="item.displayType == 'checkbox'">
+                <ion-row>
+                  <ion-col>
+                    <span *ngIf="item.required == 'Y'" style="color: red;">*</span><ion-label class="question-head" [innerHTML]="item.displayTitle"></ion-label>
+                  </ion-col>
+                </ion-row>
+                <ion-row>
+                  <ion-col>
+                    <ng-container *ngFor="let check of intakeCheckBoxList; let n=index">
+                      <ng-container *ngIf="check.name === item.paramColumn && check.formid == itemdocs.forms[formkey].formId">
+                        <ion-item lines="none">
+                          <ion-checkbox mode="md" slot="start" [checked]="check.isChecked" (ionChange)="intakeCheckboxChanged($event, item.id, check.value, item.paramColumn, itemdocs.documentId)"></ion-checkbox>
+                          <ion-label style="font-size: large; padding-left: 15px;" class="ion-text-wrap"> {{check.text}} </ion-label>
+                        </ion-item>
+
+                        <ng-container *ngIf="checkTextboxArray" style="padding-left: 10%;">
+                          <ng-container *ngFor="let value of checkTextboxArray" >
+                            <ng-container *ngIf="value.oldvalue === check.value">
+                              <ng-container *ngIf="value.flag && value.id == item.id">
+                                <ion-item lines="none">
+                                  <ion-input type="text" [(ngModel)]="checktextboxval[n]" name="checktextboxval[{{n}}]" id="inputmodel" (change)="intakeDetailsBlur(value.val + ' : ' + checktextboxval[n], item.id, item.paramColumn, itemdocs.documentId)"></ion-input>
+                                </ion-item>
+                              </ng-container>
+                            </ng-container>
+                          </ng-container>
+                        </ng-container>
+                      </ng-container>
+                    </ng-container>
+                  </ion-col>
+                </ion-row>
+                <div *ngFor="let errval of intakecheckbox_array">
+                  <p *ngIf="intakecheckboxValid == true && errval.id == item.id" class="p_home_err">{{errval.errmsg}}</p>
+                </div>
+              </div>
+
+            <!-- ***** checkbox-onecolumn ***** -->
+              <div *ngIf="item.displayType == 'checkbox-onecolumn'">
+                <ion-row>
+                  <ion-col >
+                    <ion-item lines="none">
+                      <ion-checkbox mode="md" slot="start" (ionChange)="intakeCheckboxColChanged($event, item.id, item.listValues, item.paramColumn, itemdocs.documentId)"></ion-checkbox>
+                      <span style="padding-left: 10px"></span><ion-label class="question-head" class="ion-text-wrap"> {{item.listLabels}} </ion-label>
+                    </ion-item>
+                  </ion-col>
+                </ion-row>
+                <div *ngFor="let errval of intakecheckboxcol_array">
+                  <p *ngIf="intakecheckboxcolValid == true && errval.id == item.id" class="p_home_err">{{errval.errmsg}}</p>
+                </div>
+              </div>
+
+            <!-- ***** checkbox-twocolumn ***** -->
+              <div *ngIf="item.displayType == 'checkbox-twocolumn'">
+                <ion-row>
+                  <ion-col >
+                    <span *ngIf="item.required == 'Y'" style="color: red;">*</span><ion-label class="question-head" [innerHTML]="item.displayTitle"></ion-label>
+                  </ion-col>
+                </ion-row>
+                <ion-row>
+                  <ion-col >
+                    <ng-container *ngFor="let checktwo of intakeTwocolCheckBoxList">
+                      <ion-row *ngIf="checktwo.name === item.paramColumn && checktwo.formid == itemdocs.forms[formkey].formId">
+                        <ion-col>
+                          <ion-item lines="none">
+                            <ion-checkbox mode="md" slot="start" [checked]="checktwo.isChecked" (ionChange)="intakeCheckTwoColChanged($event, item.id, checktwo.value, item.paramColumn, itemdocs.documentId)"></ion-checkbox>
+                            <ion-label style="font-size: large; padding-left: 15px;" class="ion-text-wrap">{{checktwo.text}}</ion-label>
+                          </ion-item>
+                        </ion-col>
+
+                        <!-- <ion-col size="6" *ngIf="j%2 == 0">
+                          <ng-container *ngIf="intakeTwocolCheckBoxList[j+1]">
+                            <ion-item lines="none">
+                              <ion-checkbox mode="md" slot="start" value="{{intakeTwocolCheckBoxList[j+1].value}}" (ionChange)="intakeCheckTwoColChanged($event, item.id, intakeTwocolCheckBoxList[j+1].value, item.paramColumn, itemdocs.documentId)"></ion-checkbox>
+                              <ion-label style="margin-left: 5px;"  class="ion-text-wrap">{{intakeTwocolCheckBoxList[j+1].text}}</ion-label>
+                            </ion-item>
+                          </ng-container>
+                          
+                        </ion-col> -->
+                      </ion-row>
+                    </ng-container>
+                  </ion-col>
+                </ion-row>  
+                <div *ngFor="let errval of intakecheckboxtwocol_array">
+                  <p *ngIf="intakecheckboxtwocolValid == true && errval.id == item.id" class="p_home_err">{{errval.errmsg}}</p>
+                </div>
+              </div>
+
+            
+            <!-- ***** Signature ***** -->
+              <div *ngIf="item.displayType == 'signature'">
+                <ion-row>
+                  <ion-col >
+                    <span *ngIf="item.required == 'Y'" style="color: red;">*</span><ion-label class="question-head" [innerHTML]="item.displayTitle"></ion-label>
+                  </ion-col>
+                </ion-row>
+                <ion-row>
+                  <ion-col>
+                    <ng-container *ngFor="let key of Object.keys(updateApptPrepopulateData)">
+                      <ng-container *ngIf="item.id == key">
+                        
+                        <ng-container *ngIf="updateApptPrepopulateData[key]">
+                          <ng-container *ngIf="!signatureImgFlag">
+                            <ng-container style="margin-bottom: 15px;">
+                              <ion-button id="surveysavebtn" (click)="editSignPad()">Edit</ion-button>
+                            </ng-container>
+                            <img src="{{updateApptPrepopulateData[key]}}">
+                          </ng-container>
+                              <!-- Show saved signature -->
+                          <ng-container *ngIf="signatureImgFlag">
+                            <ng-container style="margin-bottom: 15px;" *ngIf="signatureClearFlag">
+                              <ion-button id="surveynextbtn" (click)="clearPad()">Clear</ion-button>
+                            </ng-container>
+                            <div class="canvas-container" id="canvas">
+                              <canvas #signaturePadCanvas [id]="item.id" [attr.data-param-column]="item.paramColumn"></canvas>
+                            </div>
+                          </ng-container>
+                        </ng-container>
+
+                          <!-- If no signature exists -->
+                        <ng-container *ngIf="!updateApptPrepopulateData[key]">
+                          <ng-container style="margin-bottom: 15px;" *ngIf="signatureClearFlag">
+                            <ion-button id="surveynextbtn" (click)="clearPad()">Clear</ion-button>
+                          </ng-container>
+                          <div class="canvas-container" id="canvas">
+                              <canvas #signaturePadCanvas [id]="item.id" [attr.data-param-column]="item.paramColumn"></canvas>
+                          </div>
+                           
+                          <!-- <signature-pad [options]="signaturePadOptions" (onBeginEvent)="drawBegin()" (onEndEvent)="savePad(item.id, item.paramColumn)"></signature-pad> -->
+                        </ng-container>
+
+                      </ng-container>
+                    </ng-container>
+                  </ion-col>
+                </ion-row>
+                  <!-- Error messages -->
+                <div *ngFor="let errval of intakesignature_array">
+                  <p *ngIf="intakesignatureValid == true && errval.id == item.id" class="p_home_err">{{errval.errmsg}}</p>
+                </div>
+              </div>
+
+          </div>          
+        </div>
+
+        <div class="align_center marTop20">
+          <ion-button fill="clear" class="button_link" (click)="exitClicked()">Exit</ion-button>
+          <ion-button fill="clear" class="button_link" *ngIf="this.selectedIndex > 0" (click)="backClicked(itemdocs.documentId)">Back</ion-button>
+          <ion-button fill="clear" class="button_link" *ngIf="intakeDocumentsList.length > 1 && itemdocs.documentId < intakeDocumentsList.length" (click)="nextClicked(itemdocs.documentId)">Next</ion-button>
+          <ion-button fill="clear" class="button_link" *ngIf="intakeDocumentsList.length == itemdocs.documentId || intakeDocumentsList.length == 1" (click)="nextClicked(itemdocs.documentId)">Submit</ion-button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+</ion-content>

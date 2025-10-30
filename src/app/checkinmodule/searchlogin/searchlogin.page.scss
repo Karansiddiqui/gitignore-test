@@ -1,0 +1,33 @@
+.qrpage_divbox {
+    .buttonDivPad {
+        justify-content: center;
+    }
+}
+
+.page_divbox {
+    ion-row ion-col:first-child {
+        text-align: right;
+    }
+}
+
+.page_divbox {
+    ion-row ion-col:first-child {
+        text-align: right;
+    }
+}
+
+
+/* ===== Responsive (≤768px) ===== */
+@media (max-width: 768px) {
+
+    .page_divbox {
+        ion-row ion-col:first-child {
+            text-align: center;
+
+            .ionlabel {
+                text-align: center;
+                float: none;
+            }
+        }
+    }
+}

@@ -1,0 +1,35 @@
+<ion-content>
+
+  <div class="bar bar-header navbar_class" id="branding">
+    <div class="brand_header">One Time Passcode</div>
+  </div>
+          
+  <!-- <section class="wrapper_regs"> -->
+    <!-- <div class="page_container"> -->
+      <div class="authpage_divbox">
+         
+        <ion-grid>
+          <ion-row class="align_left">
+            <ion-col>
+              <div style="font-size: larger;"><span style="color:red">*</span>Please enter the One Time Passcode:</div>
+            </ion-col>
+          </ion-row>
+          <ion-row>
+            <ion-col>
+              <ion-input type="tel" [(ngModel)]="authtext_model" id="otpinputmodel" (ionFocus)="userFocus()"></ion-input>
+            </ion-col>
+          </ion-row>
+        </ion-grid>
+          
+        <p *ngIf="otpTextFlag" class="p_home_err">Please enter OTP</p>
+        <p *ngIf="otpValidate" class="p_home_err">Please enter a valid OTP.</p>
+
+        <div class="buttonDivPad" style="height: 70px;">
+          <ion-button type="submit" fill="clear" class="noButton" (click)="authTextCancelClicked()">Cancel</ion-button>
+          <ion-button type="submit" fill="clear" class="okButton" (click)="authTextSubmitClicked()">Submit</ion-button>
+        </div>
+      </div>
+    <!-- </div> -->
+  <!-- </section> -->
+
+</ion-content>

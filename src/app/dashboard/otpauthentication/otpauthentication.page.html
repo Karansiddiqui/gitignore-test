@@ -1,0 +1,42 @@
+<ion-content>
+
+  <div class="bar bar-header navbar_class" id="branding">
+    <div class="brand_header">One Time Passcode</div>
+  </div>
+
+  <!-- <section class="wrapper_auth"> -->
+    <!-- <div class="page_container"> -->
+      <div class="authpage_divbox">
+        <div style="font-size: larger; text-align: left; padding-left: 15px;">Please select the option to receive OTP:</div>
+
+        <div class="marTop20">
+          <ion-radio-group>
+            <ng-container *ngFor="let rad of authRadioValList">
+              <ng-container *ngIf="rad.text !== null">
+                
+                <ion-item lines="none" *ngIf="rad.value == 1">
+                  <ion-radio mode="md" slot="start" (click)="authRadioChanged(rad.value)"></ion-radio>
+                  <ion-label style="font-size: 18px; padding-left: 10px;" class="ion-text-wrap">  Send to Email {{rad.text}} </ion-label>
+                </ion-item>
+
+                <ion-item lines="none" *ngIf="rad.value == 2">
+                  <ion-radio mode="md" slot="start" (click)="authRadioChanged(rad.value)"></ion-radio>
+                  <ion-label style="font-size: 18px; padding-left: 10px;" class="ion-text-wrap">  Send to Phone {{rad.text}}</ion-label>
+                </ion-item>
+                
+              </ng-container>
+            </ng-container>
+          </ion-radio-group>
+
+          <p *ngIf="otpFlag == true" class="p_home_err">Please select Email or Phone</p>
+        </div>
+      
+        <div class="buttonDivPad" style="height: 70px;">
+          <ion-button type="submit" fill="clear" class="noButton" (click)="authCancelClicked()">Cancel</ion-button>
+          <ion-button type="submit" fill="clear" class="okButton" (click)="authSubmitClicked()">Submit</ion-button>
+        </div>
+      </div>
+    <!-- </div> -->
+  <!-- </section> -->
+
+</ion-content>

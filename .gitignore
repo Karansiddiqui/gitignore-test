@@ -1,0 +1,64 @@
+
+*.pack
+.angular/cache/15.2.8/angular-webpack/1ac13561dc39a517f1b88f206e88ae262880eabf/1.pack
+.angular/cache/15.2.8/angular-webpack/1ac13561dc39a517f1b88f206e88ae262880eabf/2.pack
+/.angular/cache/18.0.6/angular-webpack/5ec84481b379f420647ee4ebb34ebb347c0f8158
+
+
+# Node dependencies
+/node_modules
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Environment files
+.env
+.env.*.local
+
+
+# OS files
+.DS_Store
+Thumbs.db
+
+
+# Ionic / Angular build output
+platforms/
+www/
+/plugins
+/coverage
+/dist
+/build
+/.angular
+.angular/cache
+.angular/**
+
+
+# Cordova-specific
+/merges
+/res/native
+/resources/android/*
+/resources/ios/*
+/hooks
+
+
+# IDE/project files
+.vscode
+.idea
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+
+# Package locks (optional, if you want reproducible builds keep package-lock.json)
+/package-lock.json
+/yarn.lock
+
+# Logs
+*.log
+
+# Others
+*.tgz
+*.tar.gz
+*.zip

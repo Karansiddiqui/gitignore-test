@@ -1,0 +1,14 @@
+
+
+/* ===== Responsive (≤568px) ===== */
+@media (max-width: 576px) {
+
+	ion-row ion-col:first-child {
+		text-align: center;
+
+		.ionlabel {
+			text-align: center;
+			float: none;
+		}
+	}
+}
